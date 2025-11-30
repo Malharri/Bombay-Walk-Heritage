@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bombay Heritage Walks | Steps Through Time</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS (for Responsive Grid System) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom Config for Brand Colors -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "heritage-blue": "#1A3C5E" /* Deep Marine Blue */,
+              "heritage-sand": "#F4EBD9" /* Sandstone/Beige */,
+              "heritage-gold": "#C19A6B" /* Vintage Gold */,
+              "heritage-text": "#2C2C2C",
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "serif"],
+              sans: ['"Lato"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Custom Utilities */
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+          0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-heritage-sand font-sans text-heritage-text antialiased">
+    <!-- Navigation -->
+    <nav class="bg-heritage-blue text-white shadow-lg sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+          <div class="flex-shrink-0 flex items-center gap-2">
+            <i class="ph ph-columns text-3xl text-heritage-gold"></i>
+            <span class="font-serif text-2xl font-bold tracking-wide"
+              >Bombay Heritage Walks</span
+            >
+          </div>
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex space-x-8 items-center">
+            <a
+              href="#about"
+              class="hover:text-heritage-gold transition-colors duration-200"
+              >About</a
+            >
+            <a
+              href="#tours"
+              class="hover:text-heritage-gold transition-colors duration-200"
+              >Our Walks</a
+            >
+            <a
+              href="#process"
+              class="hover:text-heritage-gold transition-colors duration-200"
+              >How It Works</a
+            >
+            <a
+              href="#contact"
+              class="px-5 py-2 bg-heritage-gold text-heritage-blue font-bold rounded hover:bg-white hover:text-heritage-blue transition-colors shadow-md"
+              >Book Now</a
+            >
+          </div>
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              class="text-white hover:text-heritage-gold focus:outline-none"
+            >
+              <i class="ph ph-list text-3xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile Menu Panel -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-heritage-blue border-t border-blue-800"
+      >
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a
+            href="#about"
+            class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-800"
+            >About</a
+          >
+          <a
+            href="#tours"
+            class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-800"
+            >Our Walks</a
+          >
+          <a
+            href="#process"
+            class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-800"
+            >How It Works</a
+          >
+          <a
+            href="#contact"
+            class="block px-3 py-2 rounded-md text-base font-bold text-heritage-gold hover:bg-blue-800"
+            >Book Now</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="relative h-[85vh] flex items-center justify-center overflow-hidden"
+    >
+      <!-- Background Image with Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+          alt="Gateway of India"
+          class="w-full h-full object-cover"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-heritage-blue/80 via-heritage-blue/40 to-heritage-blue/90 mix-blend-multiply"
+        ></div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+        <p
+          class="text-heritage-gold font-bold tracking-widest uppercase mb-4 animate-fade-in-up"
+        >
+          Steps Through Time
+        </p>
+        <h1
+          class="font-serif text-5xl md:text-7xl text-white font-bold mb-6 text-shadow leading-tight"
+        >
+          Explore the Soul of
+          <span class="italic text-heritage-gold">Bombay</span>
+        </h1>
+        <p class="text-xl text-gray-200 mb-10 font-light max-w-2xl mx-auto">
+          Guided heritage walks through the architecture, stories, and forgotten
+          secrets of India's most vibrant city.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#tours"
+            class="px-8 py-4 bg-heritage-gold text-heritage-blue font-bold text-lg rounded shadow-lg hover:bg-white transition-all transform hover:-translate-y-1"
+          >
+            Explore Tours
+          </a>
+          <a
+            href="#about"
+            class="px-8 py-4 border-2 border-white text-white font-bold text-lg rounded hover:bg-white hover:text-heritage-blue transition-all"
+          >
+            Our Story
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="space-y-6">
+            <h2 class="font-serif text-4xl text-heritage-blue font-bold">
+              Preserving History, <br />One Walk at a Time
+            </h2>
+            <div class="w-20 h-1 bg-heritage-gold"></div>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              Bombay Heritage Walks began as a passion project by a group of
+              architects and historians. We believe that every stone in this
+              city has a story to tell. From the Gothic grandeur of the High
+              Court to the silent whispers of the Asiatic Library steps, we
+              bring the past alive.
+            </p>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-3 gap-4 pt-6">
+              <div class="text-center p-4 bg-heritage-sand rounded-lg">
+                <span
+                  class="block text-3xl font-serif font-bold text-heritage-blue"
+                  >5+</span
+                >
+                <span class="text-sm text-gray-600">Years Active</span>
+              </div>
+              <div class="text-center p-4 bg-heritage-sand rounded-lg">
+                <span
+                  class="block text-3xl font-serif font-bold text-heritage-blue"
+                  >500+</span
+                >
+                <span class="text-sm text-gray-600">Walks Led</span>
+              </div>
+              <div class="text-center p-4 bg-heritage-sand rounded-lg">
+                <span
+                  class="block text-3xl font-serif font-bold text-heritage-blue"
+                  >10k+</span
+                >
+                <span class="text-sm text-gray-600">Happy Walkers</span>
+              </div>
+            </div>
+          </div>
+          <div class="relative h-96 rounded-lg overflow-hidden shadow-xl">
+            <!-- Placeholder for About Image -->
+            <img
+              src="https://images.unsplash.com/photo-1551161242-b5af7960beca?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="Chhatrapati Shivaji Maharaj Terminus"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tours Section -->
+    <section id="tours" class="py-20 bg-heritage-sand">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-4xl text-heritage-blue font-bold mb-4">
+            Curated Heritage Walks
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Discover the hidden gems of Mumbai with our expert-led walking
+            tours. Choose your era, choose your path.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Card 1: Colonial Core -->
+          <div
+            class="bg-white rounded-xl overflow-hidden shadow-md card-hover flex flex-col"
+          >
+            <div class="h-48 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Colonial Mumbai"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+              />
+              <div
+                class="absolute top-4 right-4 bg-heritage-blue text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide"
+              >
+                Popular
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-serif text-2xl font-bold text-heritage-blue mb-2">
+                The Colonial Core
+              </h3>
+              <p class="text-gray-600 mb-4 flex-grow">
+                Walk through the heart of the British Raj. Explore the Flora
+                Fountain, the High Court, and the majestic University buildings.
+              </p>
+              <div class="flex items-center gap-4 text-sm text-gray-500 mb-6">
+                <span class="flex items-center gap-1"
+                  ><i class="ph ph-clock"></i> 2.5 Hrs</span
+                >
+                <span class="flex items-center gap-1"
+                  ><i class="ph ph-footprints"></i> 2.0 km</span
+                >
+              </div>
+              <button
+                class="w-full py-3 border-2 border-heritage-blue text-heritage-blue font-bold rounded hover:bg-heritage-blue hover:text-white transition-colors"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Art Deco Dance -->
+          <div
+            class="bg-white rounded-xl overflow-hidden shadow-md card-hover flex flex-col"
+          >
+            <div class="h-48 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1626105995547-49339e0839a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Art Deco Mumbai"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+              />
+              <div
+                class="absolute top-4 right-4 bg-heritage-gold text-heritage-blue text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide"
+              >
+                UNESCO
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-serif text-2xl font-bold text-heritage-blue mb-2">
+                The Art Deco Dance
+              </h3>
+              <p class="text-gray-600 mb-4 flex-grow">
+                Discover why Mumbai is second only to Miami in Art Deco. A
+                breezy walk along Marine Drive and the Oval Maidan.
+              </p>
+              <div class="flex items-center gap-4 text-sm text-gray-500 mb-6">
+                <span class="flex items-center gap-1"
+                  ><i class="ph ph-clock"></i> 2 Hrs</span
+                >
+                <span class="flex items-center gap-1"
+                  ><i class="ph ph-footprints"></i> 1.5 km</span
+                >
+              </div>
+              <button
+                class="w-full py-3 border-2 border-heritage-blue text-heritage-blue font-bold rounded hover:bg-heritage-blue hover:text-white transition-colors"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: Bazaars & Bylanes -->
+          <div
+            class="bg-white rounded-xl overflow-hidden shadow-md card-hover flex flex-col"
+          >
+            <div class="h-48 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1595493035777-6f8d38827725?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Crawford Market"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-serif text-2xl font-bold text-heritage-blue mb-2">
+                Bazaars & Bylanes
+              </h3>
+              <p class="text-gray-600 mb-4 flex-grow">
+                Dive into the chaos and colors of the native town. Crawford
+                Market, Kalbadevi, and the ancient Mumba Devi Temple.
+              </p>
+              <div class="flex items-center gap-4 text-sm text-gray-500 mb-6">
+                <span class="flex items-center gap-1"
+                  ><i class="ph ph-clock"></i> 3 Hrs</span
+                >
+                <span class="flex items-center gap-1"
+                  ><i class="ph ph-footprints"></i> 3.0 km</span
+                >
+              </div>
+              <button
+                class="w-full py-3 border-2 border-heritage-blue text-heritage-blue font-bold rounded hover:bg-heritage-blue hover:text-white transition-colors"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="process" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-4xl text-heritage-blue font-bold mb-4">
+            How to Join Us
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <!-- Connecting Line (Desktop Only) -->
+          <div
+            class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gray-200 -z-10"
+          ></div>
+
+          <!-- Step 1 -->
+          <div class="text-center bg-white p-4">
+            <div
+              class="w-24 h-24 bg-heritage-blue text-heritage-gold rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg text-4xl"
+            >
+              <i class="ph ph-map-trifold"></i>
+            </div>
+            <h3 class="font-bold text-xl mb-2">1. Choose a Trail</h3>
+            <p class="text-gray-600">
+              Browse our collection of walks and pick the era you want to
+              explore.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="text-center bg-white p-4">
+            <div
+              class="w-24 h-24 bg-heritage-blue text-heritage-gold rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg text-4xl"
+            >
+              <i class="ph ph-calendar-check"></i>
+            </div>
+            <h3 class="font-bold text-xl mb-2">2. Book a Slot</h3>
+            <p class="text-gray-600">
+              Select a weekend date that works for you. We keep groups small
+              (max 15).
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="text-center bg-white p-4">
+            <div
+              class="w-24 h-24 bg-heritage-blue text-heritage-gold rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg text-4xl"
+            >
+              <i class="ph ph-users-three"></i>
+            </div>
+            <h3 class="font-bold text-xl mb-2">3. Meet the Guide</h3>
+            <p class="text-gray-600">
+              Receive the meeting point details via email and show up ready to
+              walk!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-heritage-blue text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <!-- Brand -->
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <i class="ph ph-columns text-3xl text-heritage-gold"></i>
+              <span class="font-serif text-2xl font-bold"
+                >Bombay Heritage Walks</span
+              >
+            </div>
+            <p class="text-gray-300 mb-6">
+              Rediscovering the city that never sleeps, one step at a time.
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-white hover:text-heritage-gold transition"
+                ><i class="ph ph-instagram-logo text-2xl"></i
+              ></a>
+              <a href="#" class="text-white hover:text-heritage-gold transition"
+                ><i class="ph ph-facebook-logo text-2xl"></i
+              ></a>
+              <a href="#" class="text-white hover:text-heritage-gold transition"
+                ><i class="ph ph-twitter-logo text-2xl"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Links -->
+          <div>
+            <h4 class="font-serif text-xl font-bold mb-4 text-heritage-gold">
+              Quick Links
+            </h4>
+            <ul class="space-y-2 text-gray-300">
+              <li><a href="#about" class="hover:text-white">About Us</a></li>
+              <li><a href="#tours" class="hover:text-white">Our Tours</a></li>
+              <li><a href="#" class="hover:text-white">Private Bookings</a></li>
+              <li><a href="#" class="hover:text-white">FAQ</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h4 class="font-serif text-xl font-bold mb-4 text-heritage-gold">
+              Contact Us
+            </h4>
+            <ul class="space-y-3 text-gray-300">
+              <li class="flex items-center gap-3">
+                <i class="ph ph-envelope text-xl"></i>
+                hello@bombayheritagewalks.com
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="ph ph-phone text-xl"></i>
+                +91 98200 00000
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="ph ph-map-pin text-xl"></i>
+                Fort, Mumbai - 400001
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-blue-800 mt-12 pt-8 text-center text-gray-400 text-sm"
+        >
+          <p>&copy; 2024 Bombay Heritage Walks. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+
+      // Close mobile menu when a link is clicked
+      const mobileLinks = menu.querySelectorAll("a");
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.classList.add("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>
